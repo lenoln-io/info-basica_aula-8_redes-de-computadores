@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redes de Computadores - Conceitos Básicos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            blue: '#e0f2fe',
+                            purple: '#f3e8ff',
+                            pink: '#fce7f3',
+                            green: '#ecfdf5',
+                            yellow: '#fefce8',
+                            orange: '#fff7ed',
+                            indigo: '#eef2ff',
+                            teal: '#f0fdfa'
+                        }
+                    }
+                }
+            }
+        }
+  </script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-pastel-blue via-pastel-purple to-pastel-pink font-inter overflow-hidden">
+  <div class="h-full flex flex-col relative"><!-- Progress Bar -->
+   <div class="w-full bg-white/30 h-1">
+    <div id="progressBar" class="progress-bar h-full bg-gradient-to-r from-violet-400 to-purple-500" style="width: 7.7%"></div>
+   </div><!-- Slide Container -->
+   <div class="flex-1 p-4 md:p-8 overflow-hidden relative"><!-- Slide 1: Título -->
+    <div class="slide active md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 flex flex-col justify-center items-center fade-in">
+     <div class="text-center max-w-4xl">
+      <div class="mb-8">
+       <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-violet-400 to-purple-500 rounded-full mb-6 network-node"><span class="text-4xl">🖧</span>
+       </div>
+      </div>
+      <h1 id="main-title" class="text-5xl md:text-7xl font-bold gradient-text mb-4 typing-effect">Redes de Computadores</h1>
+      <p class="text-2xl md:text-3xl text-slate-600 font-light mb-8">Conceitos Básicos</p>
+      <div class="bg-gradient-to-r from-pastel-indigo to-pastel-teal rounded-2xl p-6 mb-8">
+       <p id="course-info" class="text-xl text-slate-700 font-medium mb-2">1º Ano - Técnico em Informática</p>
+       <p class="text-lg text-slate-600">Informática Básica</p>
+      </div><!-- Network Animation -->
+      <div class="flex items-center justify-center space-x-8 text-4xl">
+       <div class="network-node">
+        💻
+       </div>
+       <div class="w-16 h-1 bg-gradient-to-r from-violet-400 to-purple-500 rounded-full"></div>
+       <div class="network-node">
+        🌐
+       </div>
+       <div class="w-16 h-1 bg-gradient-to-r from-violet-400 to-purple-500 rounded-full"></div>
+       <div class="network-node">
+        💻
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 2: Conceitos Fundamentais -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Conceitos Fundamentais</h1>
+       <p class="text-xl text-slate-600">Definição e Importância das Redes</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+         </div>
+         <h3 class="text-2xl font-semibold text-slate-800">O que é uma Rede?</h3>
+        </div>
+        <p class="text-slate-700 leading-relaxed">Uma rede de computadores é um conjunto de dispositivos interconectados que podem <span class="font-semibold text-blue-600">compartilhar recursos</span> e <span class="font-semibold text-blue-600">trocar informações</span> de forma eficiente.</p>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mr-4">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+         </div>
+         <h3 class="text-2xl font-semibold text-slate-800">Principais Objetivos</h3>
+        </div>
+        <ul class="space-y-3 text-slate-700">
+         <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span> Compartilhamento de recursos</li>
+         <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span> Comunicação entre usuários</li>
+         <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span> Acesso remoto a informações</li>
+         <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span> Backup e segurança de dados</li>
+        </ul>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+       <h3 class="text-2xl font-semibold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center mr-3">
+         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+         </svg></span> Vantagens das Redes</h3>
+       <div class="grid md:grid-cols-4 gap-6">
+        <div class="text-center">
+         <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">💰</span>
+         </div>
+         <p class="font-medium text-slate-800">Economia</p>
+         <p class="text-sm text-slate-600">de recursos</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">📈</span>
+         </div>
+         <p class="font-medium text-slate-800">Produtividade</p>
+         <p class="text-sm text-slate-600">aumentada</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">💬</span>
+         </div>
+         <p class="font-medium text-slate-800">Comunicação</p>
+         <p class="text-sm text-slate-600">eficiente</p>
+        </div>
+        <div class="text-center">
+         <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="text-2xl">🗄️</span>
+         </div>
+         <p class="font-medium text-slate-800">Centralização</p>
+         <p class="text-sm text-slate-600">de dados</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 3: Evolução das Redes -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Evolução das Redes</h1>
+       <p class="text-xl text-slate-600">Da ARPANET à Internet Moderna</p>
+      </div>
+      <div class="relative"><!-- Timeline -->
+       <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-violet-400 to-purple-500 rounded-full"></div>
+       <div class="space-y-12">
+        <div class="flex items-center">
+         <div class="w-1/2 pr-8 text-right">
+          <div class="bg-gradient-to-l from-pastel-purple to-pastel-pink rounded-2xl p-6 interactive-card slide-transition">
+           <h3 class="text-xl font-bold text-slate-800 mb-2">1969 - ARPANET</h3>
+           <p class="text-slate-600">Primeira rede de computadores criada pelo Departamento de Defesa dos EUA</p>
+          </div>
+         </div>
+         <div class="w-8 h-8 bg-violet-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+         <div class="w-1/2 pl-8"></div>
+        </div>
+        <div class="flex items-center">
+         <div class="w-1/2 pr-8"></div>
+         <div class="w-8 h-8 bg-purple-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+         <div class="w-1/2 pl-8">
+          <div class="bg-gradient-to-r from-pastel-blue to-pastel-indigo rounded-2xl p-6 interactive-card slide-transition">
+           <h3 class="text-xl font-bold text-slate-800 mb-2">1973 - TCP/IP</h3>
+           <p class="text-slate-600">Protocolo TCP/IP desenvolvido por Vint Cerf e Bob Kahn</p>
+          </div>
+         </div>
+        </div>
+        <div class="flex items-center">
+         <div class="w-1/2 pr-8 text-right">
+          <div class="bg-gradient-to-l from-pastel-green to-pastel-teal rounded-2xl p-6 interactive-card slide-transition">
+           <h3 class="text-xl font-bold text-slate-800 mb-2">1989 - World Wide Web</h3>
+           <p class="text-slate-600">Tim Berners-Lee cria a WWW no CERN</p>
+          </div>
+         </div>
+         <div class="w-8 h-8 bg-green-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+         <div class="w-1/2 pl-8"></div>
+        </div>
+        <div class="flex items-center">
+         <div class="w-1/2 pr-8"></div>
+         <div class="w-8 h-8 bg-yellow-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+         <div class="w-1/2 pl-8">
+          <div class="bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-6 interactive-card slide-transition">
+           <h3 class="text-xl font-bold text-slate-800 mb-2">1990s - Internet Comercial</h3>
+           <p class="text-slate-600">Expansão global e comercialização da Internet</p>
+          </div>
+         </div>
+        </div>
+        <div class="flex items-center">
+         <div class="w-1/2 pr-8 text-right">
+          <div class="bg-gradient-to-l from-pastel-pink to-pastel-purple rounded-2xl p-6 interactive-card slide-transition">
+           <h3 class="text-xl font-bold text-slate-800 mb-2">Hoje - IoT e 5G</h3>
+           <p class="text-slate-600">Internet das Coisas, 5G e computação em nuvem</p>
+          </div>
+         </div>
+         <div class="w-8 h-8 bg-pink-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+         <div class="w-1/2 pl-8"></div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-12 bg-gradient-to-r from-pastel-indigo to-pastel-purple rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-4"><span class="text-3xl mr-4">💡</span>
+        <h3 class="text-2xl font-bold text-slate-800">Curiosidade</h3>
+       </div>
+       <p class="text-slate-700 text-lg leading-relaxed">A ARPANET foi criada para manter comunicações mesmo em caso de ataques nucleares! Sua arquitetura descentralizada inspirou a Internet moderna.</p>
+      </div>
+     </div>
+    </div><!-- Slide 4: Classificação por Área -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Classificação de Redes</h1>
+       <p class="text-xl text-slate-600">Por Área Geográfica</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white font-bold text-xl">PAN</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Personal Area Network</h3>
+        <div class="space-y-2 text-slate-600">
+         <p><span class="font-semibold">Alcance:</span> ~10 metros</p>
+         <p><span class="font-semibold">Exemplos:</span> Bluetooth, USB</p>
+         <p><span class="font-semibold">Uso:</span> Dispositivos pessoais</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white font-bold text-xl">LAN</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Local Area Network</h3>
+        <div class="space-y-2 text-slate-600">
+         <p><span class="font-semibold">Alcance:</span> Edifício/Campus</p>
+         <p><span class="font-semibold">Exemplos:</span> Rede da escola</p>
+         <p><span class="font-semibold">Uso:</span> Organizações locais</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-yellow to-pastel-orange rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white font-bold text-xl">MAN</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Metropolitan Area Network</h3>
+        <div class="space-y-2 text-slate-600">
+         <p><span class="font-semibold">Alcance:</span> Cidade</p>
+         <p><span class="font-semibold">Exemplos:</span> Rede municipal</p>
+         <p><span class="font-semibold">Uso:</span> Área metropolitana</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-pink to-pastel-purple rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white font-bold text-xl">WAN</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Wide Area Network</h3>
+        <div class="space-y-2 text-slate-600">
+         <p><span class="font-semibold">Alcance:</span> País/Continente</p>
+         <p><span class="font-semibold">Exemplos:</span> Internet</p>
+         <p><span class="font-semibold">Uso:</span> Conexões globais</p>
+        </div>
+       </div>
+      </div><!-- Características Comparativas -->
+      <div class="bg-gradient-to-r from-pastel-indigo to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Características Comparativas</h3>
+       <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+         <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Velocidade</h4>
+         <p class="text-slate-600">Diminui com a distância</p>
+        </div>
+        <div class="text-center">
+         <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-yellow-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Custo</h4>
+         <p class="text-slate-600">Aumenta com a área</p>
+        </div>
+        <div class="text-center">
+         <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Complexidade</h4>
+         <p class="text-slate-600">Maior em redes extensas</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 5: Topologias -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Topologias Físicas</h1>
+       <p class="text-xl text-slate-600">Formas de Organizar a Rede</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">🔗</span>
+         </div>
+         <h3 class="text-2xl font-bold text-slate-800">Barramento</h3>
+        </div>
+        <p class="text-slate-700 mb-4">Todos os dispositivos conectados a um cabo principal</p>
+        <div class="space-y-2">
+         <p class="text-sm"><span class="font-semibold text-green-600">✓ Vantagem:</span> Simples e barata</p>
+         <p class="text-sm"><span class="font-semibold text-red-600">✗ Desvantagem:</span> Falha no cabo afeta toda rede</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">⭐</span>
+         </div>
+         <h3 class="text-2xl font-bold text-slate-800">Estrela</h3>
+        </div>
+        <p class="text-slate-700 mb-4">Dispositivos conectados a um hub/switch central</p>
+        <div class="space-y-2">
+         <p class="text-sm"><span class="font-semibold text-green-600">✓ Vantagem:</span> Falha isolada</p>
+         <p class="text-sm"><span class="font-semibold text-red-600">✗ Desvantagem:</span> Dependência do hub</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">🔄</span>
+         </div>
+         <h3 class="text-2xl font-bold text-slate-800">Anel</h3>
+        </div>
+        <p class="text-slate-700 mb-4">Dispositivos conectados em círculo</p>
+        <div class="space-y-2">
+         <p class="text-sm"><span class="font-semibold text-green-600">✓ Vantagem:</span> Sem colisões</p>
+         <p class="text-sm"><span class="font-semibold text-red-600">✗ Desvantagem:</span> Falha quebra o anel</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-pink to-pastel-purple rounded-2xl p-8 interactive-card slide-transition">
+        <div class="flex items-center mb-6">
+         <div class="w-12 h-12 bg-pink-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">🕸️</span>
+         </div>
+         <h3 class="text-2xl font-bold text-slate-800">Malha</h3>
+        </div>
+        <p class="text-slate-700 mb-4">Múltiplas conexões entre dispositivos</p>
+        <div class="space-y-2">
+         <p class="text-sm"><span class="font-semibold text-green-600">✓ Vantagem:</span> Alta redundância</p>
+         <p class="text-sm"><span class="font-semibold text-red-600">✗ Desvantagem:</span> Complexa e cara</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 6: Hardware -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Componentes de Hardware</h1>
+       <p class="text-xl text-slate-600">Dispositivos de Conectividade</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">🔧</span> </span> Dispositivos Básicos</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Hub:</span> <span class="text-slate-600"> Repetidor multiporta</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Switch:</span> <span class="text-slate-600"> Comutador inteligente</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Roteador:</span> <span class="text-slate-600"> Conecta redes diferentes</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Access Point:</span> <span class="text-slate-600"> Ponto de acesso Wi-Fi</span>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">🔒</span> </span> Dispositivos Avançados</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Firewall:</span> <span class="text-slate-600"> Segurança de rede</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Modem:</span> <span class="text-slate-600"> Modulador/Demodulador</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Bridge:</span> <span class="text-slate-600"> Conecta segmentos</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Gateway:</span> <span class="text-slate-600"> Traduz protocolos</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6"><span class="text-3xl mr-4">🔍</span>
+        <h3 class="text-2xl font-bold text-slate-800">Diferença Importante</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="font-bold text-slate-800 mb-3">Hub (Antigo)</h4>
+         <p class="text-slate-600">Envia dados para <span class="font-semibold text-red-600">todas as portas</span> simultaneamente. Domínio de colisão único.</p>
+        </div>
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="font-bold text-slate-800 mb-3">Switch (Moderno)</h4>
+         <p class="text-slate-600">Envia dados apenas para o <span class="font-semibold text-green-600">destinatário correto</span>. Cada porta é um domínio de colisão.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 7: Meios de Transmissão -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Meios de Transmissão</h1>
+       <p class="text-xl text-slate-600">Como os Dados Viajam</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl">🔌</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3">Cabo Coaxial</h3>
+        <div class="space-y-2 text-sm text-slate-600">
+         <p>Condutor central + blindagem</p>
+         <p><span class="font-semibold">Uso:</span> TV a cabo</p>
+         <p><span class="font-semibold">Velocidade:</span> Até 10 Mbps</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl">🔗</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3">Par Trançado</h3>
+        <div class="space-y-2 text-sm text-slate-600">
+         <p>Fios entrelaçados (UTP/STP)</p>
+         <p><span class="font-semibold">Uso:</span> Redes Ethernet</p>
+         <p><span class="font-semibold">Velocidade:</span> Até 10 Gbps</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-yellow to-pastel-orange rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl">💡</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3">Fibra Óptica</h3>
+        <div class="space-y-2 text-sm text-slate-600">
+         <p>Pulsos de luz em vidro</p>
+         <p><span class="font-semibold">Uso:</span> Longas distâncias</p>
+         <p><span class="font-semibold">Velocidade:</span> 100+ Gbps</p>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-pink to-pastel-purple rounded-2xl p-6 interactive-card slide-transition text-center">
+        <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-white text-2xl">📡</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-3">Sem Fio</h3>
+        <div class="space-y-2 text-sm text-slate-600">
+         <p>Ondas de rádio/microondas</p>
+         <p><span class="font-semibold">Uso:</span> Wi-Fi, Bluetooth</p>
+         <p><span class="font-semibold">Velocidade:</span> Varia por padrão</p>
+        </div>
+       </div>
+      </div><!-- Comparação Visual -->
+      <div class="bg-gradient-to-r from-pastel-indigo to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 text-center">Fatores de Escolha</h3>
+       <div class="grid md:grid-cols-4 gap-6">
+        <div class="text-center">
+         <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Distância</h4>
+         <p class="text-sm text-slate-600">Fibra para longas distâncias</p>
+        </div>
+        <div class="text-center">
+         <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Velocidade</h4>
+         <p class="text-sm text-slate-600">Fibra &gt; Par trançado &gt; Coaxial</p>
+        </div>
+        <div class="text-center">
+         <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-yellow-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Custo</h4>
+         <p class="text-sm text-slate-600">Par trançado mais econômico</p>
+        </div>
+        <div class="text-center">
+         <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+         </div>
+         <h4 class="font-bold text-slate-800 mb-2">Interferência</h4>
+         <p class="text-sm text-slate-600">Fibra imune a interferências</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 8: Modelo OSI -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Modelo OSI</h1>
+       <p class="text-xl text-slate-600">Open Systems Interconnection</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12">
+       <div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">As 7 Camadas</h3>
+        <div class="space-y-3">
+         <div class="bg-gradient-to-r from-red-400 to-red-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          7. Aplicação
+         </div>
+         <div class="bg-gradient-to-r from-orange-400 to-orange-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          6. Apresentação
+         </div>
+         <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          5. Sessão
+         </div>
+         <div class="bg-gradient-to-r from-green-400 to-green-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          4. Transporte
+         </div>
+         <div class="bg-gradient-to-r from-blue-400 to-blue-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          3. Rede
+         </div>
+         <div class="bg-gradient-to-r from-indigo-400 to-indigo-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          2. Enlace
+         </div>
+         <div class="bg-gradient-to-r from-purple-400 to-purple-500 text-white p-4 rounded-xl text-center font-semibold interactive-card slide-transition">
+          1. Física
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6">Funções das Camadas</h3>
+        <div class="space-y-4">
+         <div class="flex items-start"><span class="w-3 h-3 bg-red-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Aplicação:</span> <span class="text-slate-600"> Interface com usuário</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-orange-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Apresentação:</span> <span class="text-slate-600"> Criptografia, compressão</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-yellow-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Sessão:</span> <span class="text-slate-600"> Controle de diálogo</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-green-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Transporte:</span> <span class="text-slate-600"> Confiabilidade (TCP/UDP)</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-blue-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Rede:</span> <span class="text-slate-600"> Roteamento (IP)</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-indigo-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Enlace:</span> <span class="text-slate-600"> Controle de acesso</span>
+          </div>
+         </div>
+         <div class="flex items-start"><span class="w-3 h-3 bg-purple-500 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+          <div><span class="font-semibold">Física:</span> <span class="text-slate-600"> Transmissão de bits</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-12 bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-4"><span class="text-3xl mr-4">💭</span>
+        <h3 class="text-2xl font-bold text-slate-800">Dica de Memorização</h3>
+       </div>
+       <div class="text-center">
+        <p class="text-2xl font-bold text-slate-800 mb-2">"Alguns Professores Sempre Têm Razão, Então Fique"</p>
+        <p class="text-slate-600">Aplicação → Apresentação → Sessão → Transporte → Rede → Enlace → Física</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 9: TCP/IP -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Protocolo TCP/IP</h1>
+       <p class="text-xl text-slate-600">Base da Internet</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 mb-12">
+       <div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Camadas TCP/IP</h3>
+        <div class="space-y-4">
+         <div class="bg-gradient-to-r from-blue-400 to-blue-500 text-white p-6 rounded-xl text-center font-semibold text-xl interactive-card slide-transition">
+          Aplicação
+         </div>
+         <div class="bg-gradient-to-r from-green-400 to-green-500 text-white p-6 rounded-xl text-center font-semibold text-xl interactive-card slide-transition">
+          Transporte
+         </div>
+         <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white p-6 rounded-xl text-center font-semibold text-xl interactive-card slide-transition">
+          Internet
+         </div>
+         <div class="bg-gradient-to-r from-purple-400 to-purple-500 text-white p-6 rounded-xl text-center font-semibold text-xl interactive-card slide-transition">
+          Acesso à Rede
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6">Protocolos Principais</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">HTTP/HTTPS:</span> <span class="text-slate-600"> Navegação web</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-green-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">FTP:</span> <span class="text-slate-600"> Transferência de arquivos</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-yellow-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">SMTP:</span> <span class="text-slate-600"> Envio de email</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-purple-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">DNS:</span> <span class="text-slate-600"> Resolução de nomes</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">TCP/UDP:</span> <span class="text-slate-600"> Transporte de dados</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-indigo-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">IP:</span> <span class="text-slate-600"> Endereçamento</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- TCP vs UDP -->
+      <div class="bg-gradient-to-r from-pastel-indigo to-pastel-purple rounded-2xl p-8 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 text-center">TCP vs UDP</h3>
+       <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><span class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">✅</span> </span> TCP</h4>
+         <p class="text-sm text-slate-600 mb-3">Transmission Control Protocol</p>
+         <ul class="space-y-2 text-slate-700">
+          <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> Confiável e orientado à conexão</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> Controle de fluxo e erro</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> Web, Email, FTP</li>
+         </ul>
+        </div>
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+           </svg></span> UDP</h4>
+         <p class="text-sm text-slate-600 mb-3">User Datagram Protocol</p>
+         <ul class="space-y-2 text-slate-700">
+          <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span> Rápido e sem conexão</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span> Sem garantia de entrega</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span> Jogos, Streaming, DNS</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 10: Endereçamento IP -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Endereçamento IP</h1>
+       <p class="text-xl text-slate-600">Identificação na Rede</p>
+      </div>
+      <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 mb-12 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">IPv4 - Estrutura</h3>
+       <div class="bg-slate-800 text-green-400 p-6 rounded-xl font-mono text-lg text-center mb-6">
+        <div class="mb-4">
+         192.168.1.100
+        </div>
+        <div class="text-sm text-slate-300 space-y-1">
+         <div>
+          | | | |
+         </div>
+         <div>
+          | | | └── Host (0-255)
+         </div>
+         <div>
+          | | └───── Subrede (0-255)
+         </div>
+         <div>
+          | └──────── Rede Local (0-255)
+         </div>
+         <div>
+          └───────────── Classe de Rede (0-255)
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6">Classes de IP</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-red-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe A:</span> <span class="text-slate-600"> 1.0.0.0 - 126.255.255.255</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-yellow-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe B:</span> <span class="text-slate-600"> 128.0.0.0 - 191.255.255.255</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe C:</span> <span class="text-slate-600"> 192.0.0.0 - 223.255.255.255</span>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6">IPs Privados</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-red-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe A:</span> <span class="text-slate-600"> 10.0.0.0/8</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-yellow-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe B:</span> <span class="text-slate-600"> 172.16.0.0/12</span>
+          </div>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-4 h-4 bg-blue-500 rounded-full mr-3"></span>
+          <div><span class="font-semibold">Classe C:</span> <span class="text-slate-600"> 192.168.0.0/16</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pastel-purple to-pastel-pink rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6"><span class="text-3xl mr-4">🌐</span>
+        <h3 class="text-2xl font-bold text-slate-800">IPv6 - O Futuro</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div>
+         <p class="text-slate-700 mb-4">O IPv6 usa <span class="font-semibold text-purple-600">128 bits</span> (vs 32 do IPv4), permitindo <span class="font-semibold text-purple-600">340 undecilhões</span> de endereços!</p>
+         <div class="bg-slate-800 text-green-400 p-4 rounded-lg font-mono text-sm">
+          2001:0db8:85a3:0000:0000:8a2e:0370:7334
+         </div>
+        </div>
+        <div class="flex items-center justify-center">
+         <div class="text-6xl">
+          🚀
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slide 11: Configuração Windows -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Configuração no Windows</h1>
+       <p class="text-xl text-slate-600">Configuração Básica de Rede</p>
+      </div>
+      <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 mb-12 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">📋</span> </span> Passos para Configuração</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+         <div class="flex items-center p-4 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">1</span> <span class="text-slate-700">Painel de Controle → Rede e Internet</span>
+         </div>
+         <div class="flex items-center p-4 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">2</span> <span class="text-slate-700">Central de Rede e Compartilhamento</span>
+         </div>
+         <div class="flex items-center p-4 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">3</span> <span class="text-slate-700">Alterar configurações do adaptador</span>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-center p-4 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">4</span> <span class="text-slate-700">Clique direito na conexão → Propriedades</span>
+         </div>
+         <div class="flex items-center p-4 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">5</span> <span class="text-slate-700">Protocolo TCP/IP versão 4 → Propriedades</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">✅</span> </span> DHCP (Automático)</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="text-green-500 mr-3">✅</span> <span class="text-slate-700">Obter IP automaticamente</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="text-green-500 mr-3">✅</span> <span class="text-slate-700">Obter DNS automaticamente</span>
+         </div>
+         <div class="mt-4 p-4 bg-green-50 rounded-lg">
+          <p class="text-sm text-slate-600"><span class="font-semibold">Vantagens:</span> Mais simples, configuração automática pelo servidor DHCP</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">⚙️</span> </span> IP Estático (Manual)</h3>
+        <div class="bg-slate-800 text-green-400 p-4 rounded-lg font-mono text-sm mb-4">
+         <div>
+          IP: 192.168.1.100
+         </div>
+         <div>
+          Máscara: 255.255.255.0
+         </div>
+         <div>
+          Gateway: 192.168.1.1
+         </div>
+         <div>
+          DNS: 8.8.8.8
+         </div>
+        </div>
+        <div class="p-4 bg-yellow-50 rounded-lg">
+         <p class="text-sm text-slate-600"><span class="font-semibold">Uso:</span> Servidores, impressoras de rede, configurações especiais</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pastel-pink to-pastel-purple rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-4"><span class="text-3xl mr-4">⚠️</span>
+        <h3 class="text-2xl font-bold text-slate-800">Importante</h3>
+       </div>
+       <p class="text-slate-700 text-lg">Sempre <span class="font-semibold text-purple-600">anote as configurações originais</span> antes de fazer alterações! Isso permite reverter em caso de problemas.</p>
+      </div>
+     </div>
+    </div><!-- Slide 12: Resolução de Problemas -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Resolução de Problemas</h1>
+       <p class="text-xl text-slate-600">Comandos Úteis e Diagnósticos</p>
+      </div>
+      <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 mb-12 interactive-card slide-transition">
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">💻</span> </span> Comandos Essenciais (Prompt de Comando)</h3>
+       <div class="bg-slate-800 text-green-400 p-6 rounded-xl font-mono text-sm space-y-2">
+        <div>
+         <span class="text-yellow-400">ipconfig</span> <span class="text-slate-300"># Mostra configuração IP</span>
+        </div>
+        <div>
+         <span class="text-yellow-400">ipconfig /all</span> <span class="text-slate-300"># Informações detalhadas</span>
+        </div>
+        <div>
+         <span class="text-yellow-400">ipconfig /release</span> <span class="text-slate-300"># Libera IP atual</span>
+        </div>
+        <div>
+         <span class="text-yellow-400">ipconfig /renew</span> <span class="text-slate-300"># Renova IP do DHCP</span>
+        </div>
+        <div>
+         <span class="text-yellow-400">ipconfig /flushdns</span> <span class="text-slate-300"># Limpa cache DNS</span>
+        </div>
+        <div class="mt-4 border-t border-slate-600 pt-4">
+         <div>
+          <span class="text-yellow-400">ping 8.8.8.8</span> <span class="text-slate-300"># Testa conectividade</span>
+         </div>
+         <div>
+          <span class="text-yellow-400">ping google.com</span> <span class="text-slate-300"># Testa resolução DNS</span>
+         </div>
+         <div>
+          <span class="text-yellow-400">tracert google.com</span> <span class="text-slate-300"># Rastreia rota até destino</span>
+         </div>
+         <div>
+          <span class="text-yellow-400">nslookup google.com</span> <span class="text-slate-300"># Consulta DNS</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+       <div class="bg-gradient-to-br from-pastel-red to-pastel-pink rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">⚠️</span> </span> Problemas Comuns</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span> <span class="text-slate-700">Sem acesso à internet</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span> <span class="text-slate-700">IP duplicado na rede</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span> <span class="text-slate-700">DNS não resolve nomes</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span> <span class="text-slate-700">Conexão lenta</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-3 h-3 bg-red-500 rounded-full mr-3"></span> <span class="text-slate-700">Cabo desconectado</span>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 interactive-card slide-transition">
+        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center"><span class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center mr-3"> <span class="text-xl">✅</span> </span> Passos de Diagnóstico</h3>
+        <div class="space-y-4">
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3 text-sm">1</span> <span class="text-slate-700">Verificar cabos físicos</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3 text-sm">2</span> <span class="text-slate-700">Testar ping local (127.0.0.1)</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3 text-sm">3</span> <span class="text-slate-700">Testar ping gateway</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3 text-sm">4</span> <span class="text-slate-700">Testar ping externo</span>
+         </div>
+         <div class="flex items-center p-3 bg-white/50 rounded-lg"><span class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-3 text-sm">5</span> <span class="text-slate-700">Verificar DNS</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-r from-pastel-yellow to-pastel-orange rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6"><span class="text-3xl mr-4">🔧</span>
+        <h3 class="text-2xl font-bold text-slate-800">Dica Profissional</h3>
+       </div>
+       <p class="text-slate-700 text-lg">Sempre siga a ordem dos testes: <span class="font-semibold text-orange-600">físico → local → gateway → externo → DNS</span>. Isso ajuda a identificar exatamente onde está o problema!</p>
+      </div>
+     </div>
+    </div><!-- Slide 13: Trabalho Prático -->
+    <div class="slide md:pb-24 h-full bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-8 md:p-12 overflow-y-auto fade-in">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Trabalho em Grupo</h1>
+       <p class="text-xl text-slate-600">Pesquisa e Apresentação</p>
+      </div><!-- Tema da Pesquisa -->
+      <div class="bg-gradient-to-br from-pastel-blue to-pastel-indigo rounded-2xl p-8 mb-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6">
+        <div class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mr-6"><span class="text-white text-3xl">👥</span>
+        </div>
+        <div>
+         <h2 class="text-3xl font-bold text-slate-800 mb-2">Modelo OSI - As 7 Camadas</h2>
+         <p class="text-xl text-slate-600">Pesquisa em grupo com apresentação oral</p>
+        </div>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/50 rounded-xl p-6">
+         <div class="flex items-center mb-4"><span class="text-2xl mr-3">📅</span>
+          <h3 class="text-xl font-bold text-slate-800">Cronograma</h3>
+         </div>
+         <div class="space-y-2 text-slate-700">
+          <p><span class="font-semibold">Apresentações:</span> Até 13/11/2025</p>
+         </div>
+        </div>
+        <div class="bg-white/50 rounded-xl p-6">
+         <div class="flex items-center mb-4"><span class="text-2xl mr-3">👥</span>
+          <h3 class="text-xl font-bold text-slate-800">Composição</h3>
+         </div>
+         <div class="space-y-2 text-slate-700">
+          <p><span class="font-semibold">Grupos de:</span> 3 a 4 pessoas</p>
+          <p><span class="font-semibold">Total de grupos:</span> 7 grupos</p>
+          <p><span class="font-semibold">Tema:</span> 1 camada OSI por grupo</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Distribuição das Camadas -->
+      <div class="bg-gradient-to-br from-pastel-green to-pastel-teal rounded-2xl p-8 mb-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6">
+        <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">🎯</span>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800">Distribuição das Camadas por Grupo</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="space-y-3">
+         <div class="bg-gradient-to-r from-red-400 to-red-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 1 - Camada 7: Aplicação</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">HTTP, FTP, SMTP</span>
+         </div>
+         <div class="bg-gradient-to-r from-orange-400 to-orange-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 2 - Camada 6: Apresentação</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">SSL, Criptografia</span>
+         </div>
+         <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 3 - Camada 5: Sessão</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">NetBIOS, RPC</span>
+         </div>
+         <div class="bg-gradient-to-r from-green-400 to-green-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 4 - Camada 4: Transporte</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">TCP, UDP</span>
+         </div>
+        </div>
+        <div class="space-y-3">
+         <div class="bg-gradient-to-r from-blue-400 to-blue-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 5 - Camada 3: Rede</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">IP, ICMP, ARP</span>
+         </div>
+         <div class="bg-gradient-to-r from-indigo-400 to-indigo-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 6 - Camada 2: Enlace</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Ethernet, Wi-Fi</span>
+         </div>
+         <div class="bg-gradient-to-r from-purple-400 to-purple-500 text-white p-4 rounded-xl flex items-center justify-between"><span class="font-semibold">Grupo 7 - Camada 1: Física</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Cabos, Sinais</span>
+         </div>
+         <div class="bg-gradient-to-r from-violet-100 to-purple-100 text-violet-800 p-4 rounded-xl border-2 border-violet-300">
+          <p class="font-semibold text-center">📝 Sorteio das camadas será realizado em sala</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Instruções para Apresentação -->
+      <div class="bg-gradient-to-br from-pastel-pink to-pastel-purple rounded-2xl p-8 mb-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6">
+        <div class="w-12 h-12 bg-pink-500 rounded-xl flex items-center justify-center mr-4"><span class="text-white text-xl">🎤</span>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800">Apresentação Oral</h3>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="font-bold text-slate-800 mb-4 flex items-center"><span class="text-xl mr-2">⏱️</span> Tempo e Formato</h4>
+         <div class="space-y-2 text-slate-700">
+          <p><span class="font-semibold">Duração:</span> 5-10 minutos por grupo</p>
+          <p><span class="font-semibold">Participação:</span> Todos os integrantes devem falar</p>
+          <p><span class="font-semibold">Recursos:</span> Slides, cartazes ou demonstrações</p>
+          <p><span class="font-semibold">Interação:</span> 5 minutos para perguntas</p>
+         </div>
+        </div>
+        <div class="bg-white/50 rounded-xl p-6">
+         <h4 class="font-bold text-slate-800 mb-4 flex items-center"><span class="text-xl mr-2">📝</span> Conteúdo Obrigatório</h4>
+         <div class="space-y-2 text-slate-700">
+          <p><span class="font-semibold">Função:</span> O que a camada faz</p>
+          <p><span class="font-semibold">Protocolos:</span> Principais tecnologias</p>
+          <p><span class="font-semibold">Exemplo prático:</span> Situação real de uso</p>
+          <p><span class="font-semibold">Interação:</span> Como se relaciona com outras camadas</p>
+         </div>
+        </div>
+       </div>
+       <div class="mt-6 bg-gradient-to-r from-pink-50 to-purple-50 p-4 rounded-lg border-2 border-pink-200">
+        <p class="text-pink-700 font-semibold text-center">💡 Dica: Usem analogias e exemplos do dia a dia para explicar conceitos técnicos!</p>
+       </div>
+      </div><!-- Orientações Finais -->
+      <div class="bg-gradient-to-r from-pastel-purple to-pastel-pink rounded-2xl p-8 interactive-card slide-transition">
+       <div class="flex items-center mb-6"><span class="text-3xl mr-4">🎤</span>
+        <h3 class="text-2xl font-bold text-slate-800">Orientações para Apresentação</h3>
+       </div>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div>
+         <h4 class="font-bold text-slate-800 mb-3 flex items-center"><span class="text-lg mr-2">🎯</span> Preparação</h4>
+         <ul class="space-y-2 text-slate-700">
+          <li class="flex items-center"><span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span> Pesquisem sobre a camada</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span> Dividam o conteúdo entre os membros</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span> Preparem slides ou cartazes</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span> Ensaiem várias vezes</li>
+         </ul>
+        </div>
+        <div>
+         <h4 class="font-bold text-slate-800 mb-3 flex items-center"><span class="text-lg mr-2">📋</span> Durante a Apresentação</h4>
+         <ul class="space-y-2 text-slate-700">
+          <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span> Todos devem participar</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span> Falem de forma clara</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span> Mantenham contato visual</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span> Respondam às perguntas</li>
+         </ul>
+        </div>
+        <div>
+         <h4 class="font-bold text-slate-800 mb-3 flex items-center"><span class="text-lg mr-2">💡</span> Dicas de Sucesso</h4>
+         <ul class="space-y-2 text-slate-700">
+          <li class="flex items-center"><span class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></span> Usem exemplos práticos</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></span> Sejam criativos</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></span> Controlem o tempo</li>
+          <li class="flex items-center"><span class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></span> Tirem dúvidas antes</li>
+         </ul>
+        </div>
+       </div>
+       <div class="mt-8 bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl border-2 border-yellow-300">
+        <div class="flex items-center mb-4"><span class="text-3xl mr-4">🏆</span>
+         <h4 class="text-xl font-bold text-slate-800">Objetivo do Trabalho</h4>
+        </div>
+        <p class="text-slate-700 text-lg leading-relaxed">Ao final das apresentações, toda a turma terá uma <span class="font-semibold text-orange-600">visão completa do Modelo OSI</span>, com cada grupo sendo especialista em uma camada. Isso criará uma base sólida de conhecimento colaborativo sobre redes de computadores!</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Navigation -->
+   <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm rounded-full shadow-xl px-6 py-3 flex items-center space-x-4"><button id="prevBtn" onclick="changeSlide(-1)" class="flex items-center space-x-2 bg-gradient-to-r from-violet-400 to-purple-500 text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0">
+     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+     </svg><span>Anterior</span> </button>
+    <div class="bg-slate-800 text-white px-4 py-2 rounded-full font-medium"><span id="currentSlide">1</span> / <span id="totalSlides">13</span>
+    </div><button id="nextBtn" onclick="changeSlide(1)" class="flex items-center space-x-2 bg-gradient-to-r from-violet-400 to-purple-500 text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"> <span>Próximo</span>
+     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+     </svg></button>
+   </div>
+  </div>
+  <script src="script.js"></script>
+       </body>
+</html>
